@@ -1,0 +1,5 @@
+target/
+target-*/
+Islet*.exe
+# Hojas de --shot: se regeneran con `islet --shot todas vistas\app\<tema>`
+vistas/

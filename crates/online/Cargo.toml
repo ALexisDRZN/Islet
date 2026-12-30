@@ -1,0 +1,16 @@
+[package]
+name = "islet-online"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Las features de Windows que falten se agregan aquí, no en el Cargo.toml de la raíz.
+windows = { workspace = true, features = ["Media", "Media_Core", "Media_Playback", "Storage", "Storage_FileProperties", "Win32_Media_Speech"] }
+islet-net.workspace = true
+
+[dev-dependencies]
+# La voz de Windows genera el WAV con el que se prueba el reconocedor.
+windows = { workspace = true, features = ["Media_SpeechSynthesis"] }

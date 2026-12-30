@@ -1,0 +1,12 @@
+[package]
+name = "islet-widgets"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Las features de Windows que falten se agregan aquí, no en el Cargo.toml de la raíz.
+windows = { workspace = true, features = [] }
+islet-gfx.workspace = true

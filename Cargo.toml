@@ -1,0 +1,100 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/gfx", "crates/media", "crates/system", "crates/app", "crates/convert", "crates/weather", "crates/web", "crates/live", "crates/net", "crates/control", "crates/watch", "crates/capture", "crates/plan", "crates/online", "crates/look", "crates/widgets"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+islet-core = { path = "crates/core" }
+islet-gfx = { path = "crates/gfx" }
+islet-media = { path = "crates/media" }
+islet-system = { path = "crates/system" }
+islet-convert = { path = "crates/convert" }
+islet-weather = { path = "crates/weather" }
+islet-web = { path = "crates/web" }
+islet-live = { path = "crates/live" }
+islet-net = { path = "crates/net" }
+islet-control = { path = "crates/control" }
+islet-watch = { path = "crates/watch" }
+islet-capture = { path = "crates/capture" }
+islet-plan = { path = "crates/plan" }
+islet-online = { path = "crates/online" }
+islet-look = { path = "crates/look" }
+islet-widgets = { path = "crates/widgets" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows = { version = "0.101.0", features = [
+  "Data_Pdf",
+  "Data_Xml_Dom",
+  "Foundation",
+  "Foundation_Collections",
+  "Foundation_Numerics",
+  "Media_Control",
+  "Storage_Streams",
+  "Graphics_Imaging",
+  "Win32_Foundation",
+  "Win32_Graphics_Direct2D",
+  "Win32_Graphics_Direct2D_Common",
+  "Win32_Graphics_Direct3D",
+  "Win32_Graphics_Direct3D11",
+  "Win32_Graphics_DirectComposition",
+  "Win32_Graphics_DirectWrite",
+  "Win32_Graphics_Dxgi",
+  "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Imaging",
+  "Win32_Devices_FunctionDiscovery",
+  "Win32_Devices_Properties",
+  "Win32_Media_Audio",
+  "Win32_Media_Audio_Endpoints",
+  "Win32_Networking",
+  "Win32_Networking_WinHttp",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_Console",
+  "Win32_System_DataExchange",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Ole",
+  "Win32_System_Performance",
+  "Win32_System_Power",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Registry",
+  "Win32_System_RemoteDesktop",
+  "Win32_System_SystemInformation",
+  "Win32_System_SystemServices",
+  "Win32_System_Threading",
+  "Win32_System_Variant",
+  "Win32_System_WinRT",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Controls",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_Shell_PropertiesSystem",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_Security",
+  "Win32_Globalization",
+  "Win32_System_Time",
+  "Win32_Security_Authorization",
+  "Win32_System_IO",
+  "Win32_System_Pipes",
+  "Win32_System_Diagnostics_Etw",
+  "UI_Notifications_Management",
+  "UI_Notifications",
+  "ApplicationModel",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+# Con "abort", un PDF o un códec retorcido tumbaría toda la isla: `convert` aísla cada archivo con catch_unwind.
+panic = "unwind"
+strip = true

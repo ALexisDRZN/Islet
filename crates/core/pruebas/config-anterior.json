@@ -1,0 +1,80 @@
+{
+  "theme": "aurora",
+  "open_on_hover": true,
+  "hide_in_fullscreen": true,
+  "clipboard_history": true,
+  "clock_24h": true,
+  "top_margin": 0.0,
+  "todos": [
+    {
+      "text": "Comprar pan",
+      "done": false
+    },
+    {
+      "text": "Llamar",
+      "done": true
+    }
+  ],
+  "bar": [
+    "media",
+    "weather",
+    "timers",
+    "clipboard"
+  ],
+  "offline": false,
+  "place": {
+    "name": "Mérida",
+    "region": "Yucatán",
+    "country": "México",
+    "lat": 20.97537,
+    "lon": -89.61696
+  },
+  "units": "fahrenheit",
+  "weather_in_clock": true,
+  "search_engine": "google",
+  "notifications": true,
+  "notifications_content": true,
+  "fps_corner": "right",
+  "welcomed": true,
+  "open_delay": 250,
+  "size": 110,
+  "rest_opacity": 100,
+  "shadow": true,
+  "clock_seconds": false,
+  "rest_time": true,
+  "rest_date": true,
+  "rest_battery": true,
+  "extra_width": 24.0,
+  "locked": false,
+  "tucked": false,
+  "places": [
+    {
+      "screen": "DEL-1",
+      "x": 0.5,
+      "y": 0.0
+    }
+  ],
+  "screen": "",
+  "follow_mouse": false,
+  "give_way": true,
+  "hide_apps": [
+    "juego.exe"
+  ],
+  "hide_in_capture": false,
+  "shortcuts": {
+    "open": "Ctrl+Alt+Space",
+    "command": "",
+    "region": "",
+    "record": "",
+    "picker": "",
+    "tuck": ""
+  },
+  "home_buttons": [
+    "region",
+    "picker",
+    "record"
+  ],
+  "favorites": [
+    "C:\\Windows\\notepad.exe"
+  ]
+}

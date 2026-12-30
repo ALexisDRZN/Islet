@@ -1,0 +1,25 @@
+[package]
+name = "islet-look"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+serde.workspace = true
+# Las features de Windows que falten se agregan aquí, no en el Cargo.toml de la raíz.
+windows = { workspace = true, features = [
+  "Graphics",
+  "Graphics_Effects",
+  "System",
+  "System_Power",
+  "UI",
+  "UI_Composition",
+  "UI_Composition_Desktop",
+  "UI_ViewManagement",
+  "Win32_System_WinRT_Composition",
+  "Win32_System_WinRT_Graphics_Direct2D",
+] }
+islet-gfx.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

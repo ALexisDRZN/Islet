@@ -1,0 +1,28 @@
+[package]
+name = "islet-capture"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+# Solo para decidir si la dirección de un código es de fiar: aquí nada sale a la red.
+islet-net.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Las features de Windows que falten se agregan aquí, no en el Cargo.toml de la raíz.
+windows = { workspace = true, features = [
+  "Globalization",
+  "Graphics_Capture",
+  "Graphics_DirectX",
+  "Graphics_DirectX_Direct3D11",
+  "Media_Ocr",
+  "Win32_Media_MediaFoundation",
+  "Win32_System_WinRT_Direct3D11",
+  "Win32_System_WinRT_Graphics_Capture",
+] }
+islet-gfx.workspace = true
+# Lee códigos QR. Rust puro; sin "img" no arrastra el crate `image`.
+rqrr = { version = "0.11", default-features = false }
+
+[dev-dependencies]
+qrcode = { version = "0.14", default-features = false }

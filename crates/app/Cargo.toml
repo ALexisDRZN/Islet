@@ -1,0 +1,25 @@
+[package]
+name = "islet"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+islet-gfx.workspace = true
+islet-look.workspace = true
+islet-widgets.workspace = true
+islet-media.workspace = true
+islet-system.workspace = true
+islet-convert.workspace = true
+islet-capture.workspace = true
+islet-online.workspace = true
+islet-weather.workspace = true
+islet-web.workspace = true
+islet-live.workspace = true
+islet-net.workspace = true
+islet-control.workspace = true
+islet-watch.workspace = true
+islet-plan.workspace = true
+# MessageBeep vive bajo Diagnostics_Debug.
+windows = { workspace = true, features = ["Win32_System_Diagnostics_Debug", "Win32_Media_Audio", "Win32_System_Diagnostics_ToolHelp"] }
+serde_json.workspace = true

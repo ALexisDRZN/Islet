@@ -1,0 +1,8 @@
+[package]
+name = "islet-gfx"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+windows.workspace = true

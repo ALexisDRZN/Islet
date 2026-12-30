@@ -1,0 +1,28 @@
+[package]
+name = "islet-control"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Las features de Windows que falten se agregan aquí, no en el Cargo.toml de la raíz.
+windows = { workspace = true, features = [
+  "Devices_Enumeration",
+  "Devices_Radios",
+  "Networking_Connectivity",
+  "Win32_Devices_DeviceQuery",
+  "Win32_Devices_Display",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_NetworkManagement_Rras",
+  "Win32_Networking_NetworkListManager",
+  "Win32_Networking_WinSock",
+  "Win32_Storage_EnhancedStorage",
+  "Win32_Storage_Packaging_Appx",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Rpc",
+  "Win32_System_Shutdown",
+  "Win32_System_Wmi",
+] }

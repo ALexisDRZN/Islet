@@ -1,0 +1,9 @@
+[package]
+name = "islet-convert"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+windows.workspace = true
+lopdf = { version = "0.48", default-features = false }

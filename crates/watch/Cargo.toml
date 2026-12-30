@@ -1,0 +1,18 @@
+[package]
+name = "islet-watch"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# Las features de Windows que falten se agregan aquí, no en el Cargo.toml de la raíz.
+windows = { workspace = true, features = [
+  "Win32_Storage_Packaging_Appx",
+  "Win32_System_Diagnostics_ToolHelp",
+] }
+
+[dev-dependencies]
+# `examples/mirar.rs` mide su propio consumo en ciclos.
+windows = { workspace = true, features = ["Win32_System_WindowsProgramming"] }

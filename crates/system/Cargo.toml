@@ -1,0 +1,23 @@
+[package]
+name = "islet-system"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+# Funciones extra que solo usa este crate: contadores de red.
+windows = { workspace = true, features = [
+  "Win32_NetworkManagement",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+] }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+# La prueba del portapapeles corre en una estación de ventanas privada, para no tocar el real.
+windows = { workspace = true, features = ["Win32_System_StationsAndDesktops"] }
+
+[[test]]
+name = "portapapeles"
+harness = false

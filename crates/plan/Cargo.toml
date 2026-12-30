@@ -1,0 +1,12 @@
+[package]
+name = "islet-plan"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+serde = { workspace = true, features = ["rc"] }
+serde_json.workspace = true
+# Las features de Windows que falten se agregan aquí, no en el Cargo.toml de la raíz.
+windows = { workspace = true, features = ["Win32_Security_Cryptography"] }
+islet-net.workspace = true

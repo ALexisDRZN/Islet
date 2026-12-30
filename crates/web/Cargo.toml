@@ -1,0 +1,11 @@
+[package]
+name = "islet-web"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+islet-gfx.workspace = true
+windows.workspace = true
+# Trae su propia versión de `windows`; no mezclar sus tipos con los del resto.
+webview2-com = "0.39"

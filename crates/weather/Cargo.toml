@@ -1,0 +1,11 @@
+[package]
+name = "islet-weather"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+islet-core.workspace = true
+islet-net.workspace = true
+windows.workspace = true
+serde.workspace = true
+serde_json.workspace = true
