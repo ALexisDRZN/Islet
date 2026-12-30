@@ -133,7 +133,7 @@ Baila con tu música, piensa mientras trabaja un agente, se alegra cuando termin
 
 **Islet no tiene servidores, cuentas ni rastreo.** Tus archivos, capturas, notas, avisos, lo que copias y tu voz no salen de tu PC; un texto solo sale si pulsas **Traducir**.
 
-De fábrica solo se conectan el clima, al elegir ciudad, y el navegador. **Sin internet**, en Ajustes, corta todo de inmediato. Lo demás viene apagado, y esto es lo que recibe cada servicio:
+De fábrica solo se conectan el clima, al elegir ciudad, y el navegador. **Sin internet**, en Ajustes, corta todo de inmediato. Lo demás no se conecta hasta que lo enciendes o lo añades, y esto es lo que recibe cada servicio:
 
 | Función | A quién | Qué recibe | Cuándo |
 |---|---|---|---|
