@@ -14,7 +14,7 @@ Acerca el puntero y se abre; aléjalo y se quita de en medio.
 <img alt="Rastreo ninguno" src="https://img.shields.io/badge/Rastreo-ninguno-2FA37C?style=flat-square">
 <img alt="Interfaz en español" src="https://img.shields.io/badge/Interfaz-en%20español-8A63D2?style=flat-square">
 
-[Qué hace](#qué-hace) · [A tu gusto](#a-tu-gusto) · [Privacidad](#privacidad) · [Instalación](#instalación) · [Guía de uso](#guía-de-uso) · [Límites](#límites)
+[Qué hace](#qué-hace) · [A tu gusto](#a-tu-gusto) · [Privacidad](#privacidad) · [Descarga](#instalación) · [Guía de uso](#guía-de-uso) · [Límites](#límites)
 
 <img src="docs/portada.webp" width="100%" alt="Islet abriéndose sobre un escritorio con widgets: pasa por Inicio, Música, Control y Clima, y se cierra">
 
@@ -162,18 +162,24 @@ De fábrica solo se conectan el clima, al elegir ciudad, y el navegador. **Sin i
 
 ## Instalación
 
-Todavía no hay un instalador ni un `.exe` para descargar: se compila.
+### [⬇ Descargar Islet.exe](https://github.com/ALexisDRZN/Islet/releases/latest/download/Islet.exe)
 
-**Necesitas**
+1. Guárdala en una carpeta donde se vaya a quedar, por ejemplo `Documentos\Islet`.
+2. Ábrela con doble clic. No instala nada ni pide administrador.
 
-- Windows 10 u 11 de 64 bits.
-- [Rust](https://rustup.rs) 1.89 o posterior, con las herramientas de compilación de C++ de Visual Studio.
+Pesa 11 MB y es para Windows 10 y 11 de 64 bits; hasta ahora solo se ha probado en Windows 11. Como no está firmada, Windows puede avisar que protegió tu PC: en **Más información** aparece **Ejecutar de todas formas**. En la [página de la versión](https://github.com/ALexisDRZN/Islet/releases/latest) está su huella SHA-256, por si quieres comprobar que es la original. Si prefieres no fiarte del archivo, abajo está cómo compilarla.
 
 **Opcional**
 
 - [ffmpeg](https://ffmpeg.org) en el `PATH`, o `ffmpeg.exe` junto a `Islet.exe`, para convertir audio, video y WebP.
 - Microsoft Office, para pasar Word, Excel y PowerPoint a PDF.
 - [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/), que Windows 11 ya trae, para el navegador y los chats.
+
+<details>
+<summary><b>Compilarla tú</b></summary>
+<br>
+
+Necesitas [Rust](https://rustup.rs) 1.89 o posterior, con las herramientas de compilación de C++ de Visual Studio.
 
 ```powershell
 git clone https://github.com/ALexisDRZN/Islet.git
@@ -184,9 +190,14 @@ cd Islet
 
 Si PowerShell no deja correr el script, `cargo build --release -p islet` hace lo mismo y deja la app en `target\release\islet.exe`.
 
+</details>
+
+### Abrirla, cerrarla y quitarla
+
 - **Abrir:** doble clic en `Islet.exe`. No instala nada ni pide administrador. Si ya está abierta, abrirla otra vez solo la muestra.
 - **Salir:** clic derecho sobre la isla, o en su icono junto al reloj de Windows, y **Salir**. También está en Ajustes.
 - **Que inicie con Windows:** viene apagado. Se activa en Ajustes o en ese mismo menú. Si después mueves `Islet.exe` de carpeta, apágalo y vuelve a encenderlo.
+- **Quitarla:** apaga el inicio con Windows, sal de ella y borra `Islet.exe`. Sus datos están en `%LOCALAPPDATA%\Islet`.
 
 ## Guía de uso
 
@@ -361,6 +372,7 @@ Para que Claude Code avise solo, este bloque iría en tu `.claude\settings.json`
 
 - Se ha probado en Windows 11 de 64 bits; en Windows 10 debería funcionar, pero no se ha comprobado.
 - La interfaz está solo en español.
+- Las ediciones N de Windows necesitan el paquete de características multimedia de Microsoft para poder abrirla.
 - "Ocultar en capturas" es para la isla: los widgets del escritorio sí salen.
 - Sobre un fondo animado (Wallpaper Engine, Lively) las tarjetas de los widgets son de color liso, sin vidrio.
 - Está en un monitor a la vez. Arrástrala a otro, o enciende **Seguir al ratón** en Ajustes.
@@ -400,4 +412,5 @@ El diseño, las reglas y para qué sirve cada crate están en [DISENO.md](DISENO
 
 - Varias funciones siguen ideas de [Atoll](https://github.com/Fuwni/dynamic-island-windows), de Fuwni. El código de Islet es propio.
 - Clima de [Open-Meteo](https://open-meteo.com) (CC BY 4.0) y calidad del aire de CAMS (Copernicus). Letras de [LRCLIB](https://lrclib.net), emisoras de [Radio Browser](https://www.radio-browser.info) y traducción de [MyMemory](https://mymemory.translated.net).
+- Las librerías que lleva dentro y sus licencias están en [LICENCIAS-DE-TERCEROS.txt](LICENCIAS-DE-TERCEROS.txt).
 - Islet no está afiliada a Apple, Microsoft ni a los servicios que menciona.

@@ -3,3 +3,5 @@ target-*/
 Islet*.exe
 # Hojas de --shot: se regeneran con `islet --shot todas vistas\app\<tema>`
 vistas/
+# Lo que se sube a la página de versiones.
+publicar/

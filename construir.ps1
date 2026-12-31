@@ -3,6 +3,8 @@
 param([Parameter(ValueFromRemainingArguments = $true)][string[]]$Argumentos)
 $paquetes = 'D:\Proyectos\Dependencias\cargo'
 if (Test-Path $paquetes) { $env:CARGO_HOME = $paquetes }
+$ffmpeg = 'D:\Proyectos\Dependencias\ffmpeg\actual\bin\ffmpeg.exe'
+if (Test-Path $ffmpeg) { $env:ISLET_FFMPEG_EXE = $ffmpeg }
 if ($Argumentos) { cargo @Argumentos; exit $LASTEXITCODE }
 Push-Location $PSScriptRoot
 try { cargo build --release -p islet; if ($LASTEXITCODE -eq 0) { Copy-Item target\release\islet.exe Islet.exe -Force; 'Listo: Islet.exe' } } finally { Pop-Location }

@@ -23,6 +23,8 @@ impl Tool {
         names.iter().copied().find(|n| self.has(n)).ok_or_else(|| "Este ffmpeg no incluye el códec necesario para ese formato.".into())
     }
 }
+/// Ruta fija de quien compila (`construir.ps1`). Lo que se publica no lleva ninguna: buscaría en una carpeta ajena.
+const BUILT_IN: Option<&str> = option_env!("ISLET_FFMPEG_EXE");
 static CUSTOM: RwLock<Option<PathBuf>> = RwLock::new(None);
 #[allow(clippy::type_complexity)]
 static FOUND: Mutex<Option<(Option<PathBuf>, Option<Arc<Tool>>)>> = Mutex::new(None);
@@ -42,7 +44,7 @@ pub(crate) fn find(check: &dyn Fn() -> Res<()>) -> Option<Arc<Tool>> {
     if let Some((key, tool)) = &*found { if *key == custom && tool.as_ref().is_none_or(|t| t.exe.is_file()) { return tool.clone(); } }
     let beside = std::env::current_exe().ok().and_then(|p| Some(p.parent()?.join("ffmpeg.exe")));
     let path = std::env::var_os("PATH").unwrap_or_default();
-    let tool = custom.clone().into_iter().chain(beside).chain([PathBuf::from(r"D:\Proyectos\Dependencias\ffmpeg\actual\bin\ffmpeg.exe")])
+    let tool = custom.clone().into_iter().chain(beside).chain(BUILT_IN.map(PathBuf::from))
         .chain(std::env::split_paths(&path).map(|d| d.join("ffmpeg.exe")))
         .filter(|p| p.is_absolute() && p.is_file())
         .find_map(|exe| {
